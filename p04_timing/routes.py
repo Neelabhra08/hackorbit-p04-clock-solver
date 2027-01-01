@@ -30,12 +30,28 @@ def _route_inputs(
     return tuple(cases), tuple(vans), desk_times, dock_times
 
 
+def _validate_trip_bounds(trip_min: int, trip_max: int) -> None:
+    if (
+        not isinstance(trip_min, int)
+        or not isinstance(trip_max, int)
+        or isinstance(trip_min, bool)
+        or isinstance(trip_max, bool)
+    ):
+        raise ValueError("trip bounds must be integers")
+    if not 0 <= trip_min <= trip_max:
+        raise ValueError("trip bounds must satisfy 0 <= trip_min <= trip_max")
+
+
 def route_worlds(
     offsets: Iterable[int],
     desk: tuple[CaseEvent, ...],
     dock: tuple[VanEvent, ...],
+    *,
+    trip_min: int = TRIP_MIN,
+    trip_max: int = TRIP_MAX,
 ) -> list[RouteWorld]:
     """Enumerate every bijection before applying the trip constraints."""
+    _validate_trip_bounds(trip_min, trip_max)
     result: list[RouteWorld] = []
     cases, vans, desk_times, dock_times = _route_inputs(desk, dock)
     for offset in offsets:
@@ -48,7 +64,7 @@ def route_worlds(
             violations = {
                 case: trip
                 for case, trip in trips.items()
-                if not TRIP_MIN <= trip <= TRIP_MAX
+                if not trip_min <= trip <= trip_max
             }
             result.append(
                 RouteWorld(
@@ -65,8 +81,12 @@ def consistent_route_worlds(
     offsets: Iterable[int],
     desk: tuple[CaseEvent, ...],
     dock: tuple[VanEvent, ...],
+    *,
+    trip_min: int = TRIP_MIN,
+    trip_max: int = TRIP_MAX,
 ) -> list[RouteWorld]:
-    """Enumerate only viable bijections, pruning each invalid trip immediately."""
+    """Enumerate viable bijections, pruning each invalid trip immediately."""
+    _validate_trip_bounds(trip_min, trip_max)
     result: list[RouteWorld] = []
     cases, vans, desk_times, dock_times = _route_inputs(desk, dock)
     for offset in offsets:
@@ -90,7 +110,7 @@ def consistent_route_worlds(
                 if case in used:
                     continue
                 trip = dock_times[van] - offset - desk_times[case]
-                if not TRIP_MIN <= trip <= TRIP_MAX:
+                if not trip_min <= trip <= trip_max:
                     continue
                 mapping.append((van, case))
                 used.add(case)

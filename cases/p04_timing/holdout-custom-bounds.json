@@ -1,0 +1,17 @@
+{
+  "schema": "hackorbit.p04/v1",
+  "case_id": "holdout-custom-bounds",
+  "input": {
+    "offsets": [5],
+    "desk": [
+      {"case": "a", "time": 0},
+      {"case": "b", "time": 10}
+    ],
+    "dock": [
+      {"van": "north", "time": 20},
+      {"van": "south", "time": 25}
+    ],
+    "trip_min": 4,
+    "trip_max": 15
+  }
+}

@@ -20,7 +20,7 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED because both assignments fit at offset 5 s. Calibration pins d = 7 and eliminates &#x27;stripes north&#x27; with a 2 s trip, so the projector went north and no recall is needed. Generalized route search validates IDs and cardinality, then uses depth-first pruning with results exactly equal to filtered exhaustive enumeration. Evidence verdicts report contradictory, decisive, or undetermined mappings at each offset; zero survivors can never be misreported as decisive.</p>
+    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED because both assignments fit at offset 5 s. Calibration pins d = 7 and eliminates &#x27;stripes north&#x27; with a 2 s trip, so the projector went north and no recall is needed. Generalized route search validates IDs and cardinality, then uses depth-first pruning with results exactly equal to filtered exhaustive enumeration. Evidence verdicts report contradictory, decisive, or undetermined mappings at each offset; zero survivors can never be misreported as decisive. Versioned JSON cases require pruned and exhaustive agreement on every run, including explicit custom trip bounds.</p>
   </section>
   <section class="card" id="interactive">
 <h2>Interactive demo: runs in your browser</h2>
@@ -89,9 +89,9 @@ BASELINE COMPARISON (one fluent story vs keeping every route that timing allows)
   </section>
   <section class="card">
     <h2>Test suite: real output</h2>
-    <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Every test pins an exact expected answer from the problem statement.</p>
-    <pre>...............                                                          [100%]
-15 passed, 1 warning in 0.02s</pre>
+    <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Tests pin exact statement answers and independent holdout/differential results.</p>
+    <pre>......................                                                   [100%]
+22 passed, 1 warning in 0.04s</pre>
   </section>
   <section class="card">
     <h2>Judging criteria → where we address them</h2>

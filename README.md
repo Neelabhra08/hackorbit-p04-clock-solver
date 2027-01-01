@@ -6,7 +6,7 @@
 
 ## Verified answer
 
-Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED because both assignments fit at offset 5 s. Calibration pins d = 7 and eliminates 'stripes north' with a 2 s trip, so the projector went north and no recall is needed. Generalized route search validates IDs and cardinality, then uses depth-first pruning with results exactly equal to filtered exhaustive enumeration. Evidence verdicts report contradictory, decisive, or undetermined mappings at each offset; zero survivors can never be misreported as decisive.
+Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED because both assignments fit at offset 5 s. Calibration pins d = 7 and eliminates 'stripes north' with a 2 s trip, so the projector went north and no recall is needed. Generalized route search validates IDs and cardinality, then uses depth-first pruning with results exactly equal to filtered exhaustive enumeration. Evidence verdicts report contradictory, decisive, or undetermined mappings at each offset; zero survivors can never be misreported as decisive. Versioned JSON cases require pruned and exhaustive agreement on every run, including explicit custom trip bounds.
 
 ## Run and verify
 
@@ -17,7 +17,8 @@ python -m pytest tests/ -q
 ```
 
 Expected report markers: `UNDETERMINED`, `d = 7`, `went NORTH`, `evidence status`.
-Every test pins an exact expected answer from the statement.
+Tests pin exact statement answers and independent holdout/differential results.
+See `CASES.md` for public JSON input, examples, and supported limits.
 
 ## Judging criteria
 

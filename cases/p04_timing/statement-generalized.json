@@ -1,0 +1,19 @@
+{
+  "schema": "hackorbit.p04/v1",
+  "case_id": "statement-generalized",
+  "input": {
+    "offsets": [5, 6, 7],
+    "desk": [
+      {"case": "c1", "time": 10},
+      {"case": "c2", "time": 14},
+      {"case": "c3", "time": 18}
+    ],
+    "dock": [
+      {"van": "north", "time": 23},
+      {"van": "south", "time": 26},
+      {"van": "west", "time": 30}
+    ],
+    "trip_min": 4,
+    "trip_max": 11
+  }
+}
