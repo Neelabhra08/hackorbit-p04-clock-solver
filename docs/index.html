@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which van took the case? — Team Neelabhra08 · HackOrbit 2027</title>
+<title>Which van took the case? Team Loopy · HackOrbit 2027</title>
 <link rel="stylesheet" href="style.css">
 <script src="demo.js" defer></script>
 </head>
 <body>
 <header><div class="inner">
-  <div class="kicker">HACKORBIT 2027 · TEAM NEELABHRA08 · LIVE DEMO</div>
+  <div class="kicker">HACKORBIT 2027 · TEAM LOOPY · LIVE DEMO</div>
   <h1>Which van took the case?</h1>
   <div class="track">Multimodal AI / Time and Uncertainty</div>
 </div></header>
@@ -20,10 +20,10 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED (both assignments fit iff the offset is exactly 5 s). The calibration flash pins d = 7, eliminating &#x27;stripes north&#x27; (trip of 2 s &lt; 4 s minimum) — the projector went north, no recall. Even a blurred flash narrowing the offset to {6,7} is conclusive.</p>
+    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED (both assignments fit iff the offset is exactly 5 s). The calibration flash pins d = 7, eliminating &#x27;stripes north&#x27; (trip of 2 s &lt; 4 s minimum): the projector went north, no recall. Even a blurred flash narrowing the offset to {6,7} is conclusive.</p>
   </section>
   <section class="card" id="interactive">
-<h2>Interactive demo — runs in your browser</h2>
+<h2>Interactive demo: runs in your browser</h2>
 <p>Same solver logic as the Python package, ported to JavaScript. Click to run:</p>
 <div class="btnrow">
   <button data-scenario="all">Uncalibrated {5,6,7}</button>
@@ -35,7 +35,7 @@
 <div id="demo-output"></div>
 </section>
   <section class="card">
-    <h2>Full report — real output</h2>
+    <h2>Full report: real output</h2>
     <p class="muted">Captured by running <code>python -m p04_timing</code> in this repository.</p>
     <pre>Evidence : desk(A) circle@16:02:10, stripes@16:02:14 | dock(B) north@16:02:23, south@16:02:26
 Constraints: offset d in {5,6,7} (B ahead of A); every trip in [4,11] s; two cases, each once.
@@ -70,7 +70,7 @@ the desk LATER (16:02:14 vs 16:02:10) but arrives EARLIER - the porters passed e
 other in the corridor. Never assume first-out = first-delivered.</pre>
   </section>
   <section class="card">
-    <h2>Test suite — real output</h2>
+    <h2>Test suite: real output</h2>
     <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Every test pins an exact expected answer from the problem statement.</p>
     <pre>    from _pytest.python import CallSpec2
 
@@ -92,7 +92,7 @@ python -m pytest tests/ -q</pre>
   </section>
 </main>
 <footer>
-  Team Neelabhra08 · HackOrbit 2027 ·
+  Team Loopy · HackOrbit 2027 ·
   <a href="https://github.com/Neelabhra08/hackorbit-p04-clock-solver">Source code on GitHub</a> ·
   Logic is stdlib-only Python; tests pin the exact expected answers.
 </footer>

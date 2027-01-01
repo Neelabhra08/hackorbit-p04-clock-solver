@@ -1,4 +1,4 @@
-/* Interactive clock solver — JS port of hackorbit/p04_timing/solver.py */
+/* Interactive clock solver: JS port of hackorbit/p04_timing/solver.py */
 const DESK = { circle: 10, stripes: 14 };
 const DOCK = { north: 23, south: 26 };
 const TRIP_MIN = 4, TRIP_MAX = 11;
@@ -43,13 +43,13 @@ function render(offsets, note) {
   const cases = Array.from(northCases);
   let verdict, cls;
   if (cases.length > 1) {
-    verdict = "UNDETERMINED — both stories fit the same stills. Do NOT recall the van; wait for the cheap calibration observation.";
+    verdict = "UNDETERMINED: both stories fit the same stills. Do NOT recall the van; wait for the cheap calibration observation.";
     cls = "warn";
   } else if (cases[0] === "circle") {
-    verdict = "CONCLUSIVE — the CIRCLE case (projector) went NORTH. No recall needed: the north van carries what the north venue needs.";
+    verdict = "CONCLUSIVE: the CIRCLE case (projector) went NORTH. No recall needed: the north van carries what the north venue needs.";
     cls = "good";
   } else {
-    verdict = "CONCLUSIVE — the striped case (mixer) went north.";
+    verdict = "CONCLUSIVE: the striped case (mixer) went north.";
     cls = "warn";
   }
   document.getElementById("demo-output").innerHTML = html +
@@ -60,11 +60,11 @@ function render(offsets, note) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const scenarios = {
-    all: [[5, 6, 7], "Uncalibrated: offset unknown in {5,6,7}. Both assignments fit iff d = 5 (trips of exactly 4 s and 11 s — the boundaries)."],
-    five: [[5], "d = 5: both worlds consistent — the volunteer's 'stripes went north' is exactly this world. Soft evidence, never decisive."],
-    six: [[6], "d = 6: 'stripes north' needs a 3 s trip (< 4 s minimum) — eliminated."],
-    calibrated: [[7], "Calibration flash: same flash at 16:03:00 (A) and 16:03:07 (B) pins d = 7. 'Stripes north' needs 2 s — impossible. Timing overrides the volunteer."],
-    blurred: [[6, 7], "Blurred flash: offset only narrowed to {6,7} — still conclusive, because World 2 needs d = 5 exactly."]
+    all: [[5, 6, 7], "Uncalibrated: offset unknown in {5,6,7}. Both assignments fit iff d = 5 (trips of exactly 4 s and 11 s: the boundaries)."],
+    five: [[5], "d = 5: both worlds consistent: the volunteer's 'stripes went north' is exactly this world. Soft evidence, never decisive."],
+    six: [[6], "d = 6: 'stripes north' needs a 3 s trip (< 4 s minimum): eliminated."],
+    calibrated: [[7], "Calibration flash: same flash at 16:03:00 (A) and 16:03:07 (B) pins d = 7. 'Stripes north' needs 2 s: impossible. Timing overrides the volunteer."],
+    blurred: [[6, 7], "Blurred flash: offset only narrowed to {6,7}: still conclusive, because World 2 needs d = 5 exactly."]
   };
   document.querySelectorAll("#interactive button").forEach(btn => {
     btn.addEventListener("click", () => {
