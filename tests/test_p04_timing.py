@@ -1,12 +1,16 @@
-"""Validation for problem 04: world elimination across clock offsets."""
-from p04_timing.baseline import Grade, first_out_first_delivered, grade, trust_witness
-from p04_timing.model import STAGES, CaseEvent, VanEvent
+"""Validation for problem 04: classic world elimination across clock offsets."""
+from p04_timing.baseline import (
+    Grade,
+    first_out_first_delivered,
+    grade,
+    trust_witness,
+)
+from p04_timing.model import STAGES
 from p04_timing.solver import (
     consistent,
     decisive_offsets,
     north_cases,
     observation_verdict,
-    route_worlds,
     worlds,
 )
 
@@ -34,17 +38,13 @@ def test_uncalibrated_offsets_are_undetermined():
     assert north_cases(worlds([5, 6, 7])) == {"circle", "stripes"}
 
 
-def test_generalized_solver_handles_three_cases():
-    desk = (CaseEvent("c1", 10), CaseEvent("c2", 14), CaseEvent("c3", 18))
-    dock = (VanEvent("north", 23), VanEvent("south", 26), VanEvent("west", 30))
-    candidates = route_worlds([5, 6, 7], desk, dock)
-    counts = {
-        offset: len({w.mapping for w in candidates if w.offset == offset and w.consistent})
-        for offset in (5, 6, 7)
-    }
-    assert counts == {5: 2, 6: 1, 7: 1}
-    unique = {w.mapping for w in candidates if w.offset == 7 and w.consistent}
-    assert unique == {(("north", "c1"), ("south", "c2"), ("west", "c3"))}
+def test_classic_zero_survivors_are_contradictory_not_decisive() -> None:
+    candidates = worlds([20])
+    assert consistent(candidates) == []
+    verdict = observation_verdict(candidates, [20])
+    assert "contradictory evidence" in verdict
+    assert "any offset measurement decides" not in verdict
+    assert "no candidate offsets" in observation_verdict(candidates, [])
 
 
 def test_decisive_observation_is_computed_not_asserted():
@@ -66,4 +66,8 @@ def test_first_out_baseline_is_certain_before_the_evidence_allows():
 
 def test_witness_baseline_is_contradicted_once_the_clock_is_narrowed():
     assert trust_witness() == "stripes"
-    assert grades("stripes") == [Grade.UNSUPPORTED_CERTAINTY, Grade.CONTRADICTED, Grade.CONTRADICTED]
+    assert grades("stripes") == [
+        Grade.UNSUPPORTED_CERTAINTY,
+        Grade.CONTRADICTED,
+        Grade.CONTRADICTED,
+    ]

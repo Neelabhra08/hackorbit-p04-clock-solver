@@ -20,7 +20,7 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED (both assignments fit iff the offset is exactly 5 s). The calibration flash pins d = 7, eliminating &#x27;stripes north&#x27; (trip of 2 s &lt; 4 s minimum): the projector went north, no recall. The solver generalizes to any number of cases, and the decisive observation is computed, not asserted: measuring the clock offset decides the route iff d in {6,7}.</p>
+    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED because both assignments fit at offset 5 s. Calibration pins d = 7 and eliminates &#x27;stripes north&#x27; with a 2 s trip, so the projector went north and no recall is needed. Generalized route search validates IDs and cardinality, then uses depth-first pruning with results exactly equal to filtered exhaustive enumeration. Evidence verdicts report contradictory, decisive, or undetermined mappings at each offset; zero survivors can never be misreported as decisive.</p>
   </section>
   <section class="card" id="interactive">
 <h2>Interactive demo: runs in your browser</h2>
@@ -71,11 +71,14 @@ other in the corridor. Never assume first-out = first-delivered.
 
 GENERALIZED SOLVER (any number of cases, computed per offset):
   d=5: 2 consistent mapping(s)
+      evidence status: undetermined
       ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
       ((&#x27;north&#x27;, &#x27;c2&#x27;), (&#x27;south&#x27;, &#x27;c1&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
   d=6: 1 consistent mapping(s)
+      evidence status: decisive
       ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
   d=7: 1 consistent mapping(s)
+      evidence status: decisive
       ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
 
 BASELINE COMPARISON (one fluent story vs keeping every route that timing allows)
@@ -87,15 +90,13 @@ BASELINE COMPARISON (one fluent story vs keeping every route that timing allows)
   <section class="card">
     <h2>Test suite: real output</h2>
     <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Every test pins an exact expected answer from the problem statement.</p>
-    <pre>    from _pytest.python import CallSpec2
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-9 passed, 1 warning in 0.01s</pre>
+    <pre>...............                                                          [100%]
+15 passed, 1 warning in 0.02s</pre>
   </section>
   <section class="card">
     <h2>Judging criteria → where we address them</h2>
     <p>Possible routes compared before/after calibration; the specific observation that rules out each route; the volunteer&#x27;s recollection treated as uncertain.</p>
-    <p><b>Highlight:</b> Knowing when NOT to act: the system computes which observation separates the remaining routes (the clock flash) and waits for it instead of committing to a fluent story; the same solver handles any number of cases.</p>
+    <p><b>Highlight:</b> The system computes both the observation that separates routes and the strength of the remaining evidence, while the pruned N-case solver preserves the exhaustive answer set.</p>
   </section>
   <section class="card">
     <h2>Reproduce everything</h2>
