@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which van took the case? Team Loopy · HackOrbit 2027</title>
+<title>Which van took the case? | Team Loopy · HackOrbit 2027</title>
 <link rel="stylesheet" href="style.css">
 <script src="demo.js" defer></script>
 </head>
@@ -20,7 +20,7 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED (both assignments fit iff the offset is exactly 5 s). The calibration flash pins d = 7, eliminating &#x27;stripes north&#x27; (trip of 2 s &lt; 4 s minimum): the projector went north, no recall. Even a blurred flash narrowing the offset to {6,7} is conclusive.</p>
+    <p>Hypothesis-set temporal reasoning: before calibration the case is genuinely UNDETERMINED (both assignments fit iff the offset is exactly 5 s). The calibration flash pins d = 7, eliminating &#x27;stripes north&#x27; (trip of 2 s &lt; 4 s minimum): the projector went north, no recall. The solver generalizes to any number of cases, and the decisive observation is computed, not asserted: measuring the clock offset decides the route iff d in {6,7}.</p>
   </section>
   <section class="card" id="interactive">
 <h2>Interactive demo: runs in your browser</h2>
@@ -48,7 +48,7 @@ BEFORE CALIBRATION (d unknown in {5,6,7}):
   d=7  circle-&gt;north (projector north)  trips={&#x27;circle&#x27;: 6, &#x27;stripes&#x27;: 5}  consistent
   d=7  stripes-&gt;north (mixer north)     trips={&#x27;stripes&#x27;: 2, &#x27;circle&#x27;: 9}  VIOLATED {&#x27;stripes&#x27;: 2}
   -&gt; 4 consistent worlds; possible north cases: [&#x27;circle&#x27;, &#x27;stripes&#x27;]
-  -&gt; UNDETERMINED: both stories fit the same four stills iff d = 5.
+  -&gt; UNDETERMINED while multiple routes fit; computed: measuring the clock offset decides the route iff d in [6, 7]; d in [5] leaves multiple routes open -&gt; the decisive observation is the clock flash.
      RECOMMENDATION: wait for the cheap calibration observation; do NOT recall the van.
 
 CALIBRATION FLASH: same flash at 16:03:00 (A) and 16:03:07 (B) -&gt; fixed offset d = 7
@@ -67,7 +67,22 @@ BLURRED FLASH (offset only narrowed to {6,7}):
 
 ORDER IS NOT PRESERVED: in the d = 5 &#x27;stripes-&gt;north&#x27; world the striped case leaves
 the desk LATER (16:02:14 vs 16:02:10) but arrives EARLIER - the porters passed each
-other in the corridor. Never assume first-out = first-delivered.</pre>
+other in the corridor. Never assume first-out = first-delivered.
+
+GENERALIZED SOLVER (any number of cases, computed per offset):
+  d=5: 2 consistent mapping(s)
+      ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
+      ((&#x27;north&#x27;, &#x27;c2&#x27;), (&#x27;south&#x27;, &#x27;c1&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
+  d=6: 1 consistent mapping(s)
+      ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
+  d=7: 1 consistent mapping(s)
+      ((&#x27;north&#x27;, &#x27;c1&#x27;), (&#x27;south&#x27;, &#x27;c2&#x27;), (&#x27;west&#x27;, &#x27;c3&#x27;))
+
+BASELINE COMPARISON (one fluent story vs keeping every route that timing allows)
+  Stage           Timing allows north    first out, first delivered       trust the witness               
+  uncalibrated    circle/stripes         circle: unsupported certainty    stripes: unsupported certainty  
+  blurred flash   circle                 circle: supported                stripes: contradicted           
+  calibrated      circle                 circle: supported                stripes: contradicted</pre>
   </section>
   <section class="card">
     <h2>Test suite: real output</h2>
@@ -75,12 +90,12 @@ other in the corridor. Never assume first-out = first-delivered.</pre>
     <pre>    from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-5 passed, 1 warning in 0.01s</pre>
+9 passed, 1 warning in 0.01s</pre>
   </section>
   <section class="card">
     <h2>Judging criteria → where we address them</h2>
     <p>Possible routes compared before/after calibration; the specific observation that rules out each route; the volunteer&#x27;s recollection treated as uncertain.</p>
-    <p><b>Highlight:</b> Knowing when NOT to act: before calibration the system refuses to recall the van and waits for the cheap decisive observation instead of committing to a fluent story.</p>
+    <p><b>Highlight:</b> Knowing when NOT to act: the system computes which observation separates the remaining routes (the clock flash) and waits for it instead of committing to a fluent story; the same solver handles any number of cases.</p>
   </section>
   <section class="card">
     <h2>Reproduce everything</h2>

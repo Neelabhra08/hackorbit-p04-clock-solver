@@ -9,6 +9,12 @@ TRIP_MAX = 11
 OFFSET_CANDIDATES = (5, 6, 7)
 FLASH_A = 60
 FLASH_B = 67
+WITNESS_CLAIM = "stripes"
+STAGES: dict[str, tuple[int, ...]] = {
+    "uncalibrated": OFFSET_CANDIDATES,
+    "blurred flash": (6, 7),
+    "calibrated": (FLASH_B - FLASH_A,),
+}
 
 Trips = dict[str, int]
 TripFn = Callable[[int, int], Trips]
@@ -34,6 +40,32 @@ LABELS = {
 class World:
     offset: int
     assignment: str
+    trips: Trips
+    violations: Trips
+
+    @property
+    def consistent(self) -> bool:
+        return not self.violations
+
+
+@dataclass(frozen=True)
+class CaseEvent:
+    case: str
+    time: int
+
+
+@dataclass(frozen=True)
+class VanEvent:
+    van: str
+    time: int
+
+
+@dataclass(frozen=True)
+class RouteWorld:
+    """One hypothesis in the generalized N-case solver."""
+
+    offset: int
+    mapping: tuple[tuple[str, str], ...]
     trips: Trips
     violations: Trips
 
