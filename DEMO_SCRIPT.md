@@ -23,5 +23,5 @@ python -m pytest tests/ -q
 Say: "Every test pins an exact expected answer from the problem statement: all pass. The tests map one-to-one to the judging criteria: Possible routes compared before/after calibration; the specific observation that rules out each route; the volunteer's recollection treated as uncertain."
 
 ## 2:20-2:40: Close
-Show the README's 60-second verification section and the live demo URL.
-Say: "Reproduce everything with two commands; links in the README."
+Show the README's Run and verify section and the required links.
+Say: "Reproduce the report and tests with the commands in the README."
